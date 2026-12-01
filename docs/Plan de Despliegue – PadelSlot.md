@@ -311,30 +311,6 @@ Elegimos Supabase porque es justo lo que pide la Fase 2: una base de datos relac
 
 **Lo que reconocemos:** Supabase es nuevo para el equipo y el plan gratuito tiene límites (pausa por inactividad y sin copias automáticas). Ya los tenemos resueltos en la Fase 5\.
 
-## **Chuleta para la defensa**
-
-Estas son las preguntas que probablemente nos hará el profesor, con una respuesta corta para cada una.
-
-| Pregunta | Respuesta |
-| :---- | :---- |
-| ¿Dónde usáis Docker y Nginx? | En producción: Nginx y dos copias de la API funcionan con Docker Compose en nuestro servidor. También en los portátiles y en el pipeline. |
-| ¿Por qué dos copias de la API? | Para que Nginx reparta la carga y para actualizarlas de una en una sin cortar el servicio (Rolling Update). |
-| ¿Qué pasa si se cae un contenedor? | Nginx deja de mandarle tráfico tras 3 fallos, Docker lo reinicia solo y Sentry nos avisa. |
-| ¿Cómo tenéis HTTPS? | Con un certificado gratuito de Let's Encrypt obtenido con Certbot y renovado automáticamente. Nginx redirige todo HTTP a HTTPS. |
-| ¿Por qué Angular y no React? | Angular trae rutas, formularios y HTTP de serie y obliga a una estructura común. En un equipo de 4, todos escribimos igual y en TypeScript, como la API. |
-| ¿Angular no es pesado para el móvil? | Lo compilamos a archivos estáticos, usamos carga diferida y Lighthouse CI frena cualquier cambio que empeore el rendimiento móvil. |
-| ¿Por qué el frontend en Vercel y no en vuestro Nginx? | Son archivos estáticos: una CDN los entrega más rápido en el móvil que un solo servidor, y Vercel nos da una preview por Pull Request. Aun así, nuestro Nginx podría servirlos. |
-| ¿Por qué Vercel y no Netlify? | Hacen casi lo mismo. Vercel detecta Angular solo, comenta la preview en cada Pull Request y tiene guía oficial para Angular. |
-| ¿Vercel gratis se puede usar? | Sí: el plan Hobby es para proyectos personales y no comerciales ([Vercel](https://vercel.com/docs/limits/fair-use-guidelines)), como este. Si PadelSlot fuera comercial, pasaríamos a Pro (20 \$ por desarrollador al mes, [Vercel](https://vercel.com/docs/plans/hobby)). |
-| ¿Y si el repositorio fuera privado? | El plan Hobby bloquearía los despliegues de los commits de los otros 3\. Por eso el repositorio es público y las claves van en secretos de GitHub. |
-| El plan pide la base de datos en una red privada. ¿La tenéis? | La API está en la red interna de Docker, sin puertos abiertos. La base de datos solo acepta la IP de nuestro servidor, con conexión cifrada y RLS. |
-| ¿Por qué Supabase si solo la usáis como base de datos? | Porque es un DBaaS relacional gratuito, nos da el login hecho y seguro, y se integra con Docker y con Git. |
-| ¿Por qué no Firebase? | Su base de datos principal es NoSQL. Evitar dobles reservas habría que programarlo a mano; en PostgreSQL basta con una restricción única. |
-| ¿Y si alguien consigue la clave pública de Supabase? | No le sirve de nada: con RLS, la base de datos solo deja a cada usuario leer y cambiar sus propias filas. |
-| ¿Por qué un servidor de Oracle Cloud si descartasteis la base de datos de Oracle? | Solo usamos su máquina virtual gratuita, la más potente que hay sin pagar. Lo que descartamos fue Oracle como base de datos, porque no trae login y su conexión es más compleja. |
-| ¿Qué pasa si Supabase cierra o se cae? | Es PostgreSQL estándar: con nuestras copias semanales lo montamos en otro PostgreSQL, o en el propio Supabase instalado con Docker en nuestro servidor. |
-| ¿Cómo protege Nginx la API de ataques? | Con un límite de 10 peticiones por segundo por IP (error 429 si se pasa), CORS solo para nuestro dominio y solo HTTPS. |
-| ¿Por qué Rolling Update y no Blue/Green? | Blue/Green duplica todo el entorno. Con dos copias de la API conseguimos lo mismo (cero caídas) con la mitad de recursos. |
 
 ## **Fuentes**
 
